@@ -1,6 +1,6 @@
 """Straight rectangular channel model. Uses only Python 3 standard library.
 Examples: python flow.py
-          python flow.py --width 100 --height 50 --length 20 --flow 3 --mu 0.8
+          python flow.py --width 200 --height 100 --length 20 --flow 3 --mu 0.8
           python flow.py --width 1000 --height 100 --length 20 --flow 1 --line-id 500 --line-length 50
 Units: um, um, mm, uL/min, mPa s. Line is ONE optional circular tube in series.
 No port, taper, compliance, particle settling, cellular lining or membrane-flow model.
@@ -50,8 +50,8 @@ def run():
         p.error('Set all of --width --height --length --flow or none for all cases.')
     if (a.line_id is None)!=(a.line_length is None):
         p.error('Set both --line-id and --line-length.')
-    cases=[('Reference',1000,200,58.5,10),('A low',100,50,20,.5),('A mid',100,50,20,3),
-           ('A high',100,50,20,5),('B/C',1000,100,20,1),('A square',100,100,20,10),
+    cases=[('Reference',1000,200,58.5,10),('A top',200,100,20,3),('A middle',500,100,20,3),
+           ('A bottom',1000,100,20,3),('B/C',1000,100,20,1),
            ('Capillary',10,10,1,.006)] if a.width is None else [('Custom',*args)]
     print('Rigid, steady Newtonian model. No crossflow. mu = %g mPa s, rho = %g kg/m3.'%(a.mu,a.rho))
     try:
